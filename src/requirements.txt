@@ -1,0 +1,12 @@
+pillow>=10.3
+numpy>=1.26
+scipy>=1.11
+scikit-image>=0.22
+opencv-python-headless>=4.8
+tifffile>=2024.1
+imageio>=2.34
+matplotlib>=3.8
+pandas>=2.2
+pytest>=8.0
+# Optional .dm3 and .dm4 support requires hyperspy>=2.0
+# Optional GPU support for BPFA requires a CuPy build matching CUDA.

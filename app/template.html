@@ -1,0 +1,252 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fill the Gaps · Les Fortiches</title>
+<style>
+/* fortiches:start */
+/* Les Fortiches · Based on the Challenge 1.1 PED viewer by Fayçal. */
+*{box-sizing:border-box}
+:root{
+ --bg:#070A12;--panel:#0C111C;--panel2:#111826;--rule:#2A3340;
+ --text:#F2F5FA;--text2:#C9D1DC;--muted:#8E99A8;
+ --a:#FF8A3D;--b:#39A7FF;--ok:#3DDC84;--bad:#FF3B4E;--hi:#FFD447;--dim:#7A8594;
+ font:16px/1.45 Inter,"Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--bg);
+ color-scheme:dark
+}
+body{background:radial-gradient(1200px 600px at 70% -10%,#0f1a33 0%,transparent 60%),var(--bg);min-height:100vh}
+body,h1,h2,p,dl,dd{margin:0}
+header,nav,.controls,.actions,.bar,.zoom,.layers,footer,.title,.axis,.caption{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header,.controls,footer,.title,.caption{justify-content:space-between}
+header{padding:1.4rem max(3%,(100% - 1400px)/2) 1.1rem;border-bottom:1px solid var(--rule)}
+.brand{display:flex;flex-direction:column;gap:.25rem}
+.tag{color:var(--b);font-size:.76rem;font-weight:700;letter-spacing:.14em}
+h1{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--text2);font-size:.95rem}
+main{width:min(94%,1400px);margin:1.1rem auto}
+button,input,select{font:inherit;font-size:.9rem;accent-color:var(--b)}
+button,select,input[type=number]{background:var(--panel2);color:var(--text);padding:.45rem .85rem;border-radius:6px;border:1px solid var(--rule);cursor:pointer;font-weight:600;min-height:36px}
+button:hover:enabled,select:hover{border-color:var(--b);color:#fff;background:#13233a}
+button:disabled{opacity:.4;cursor:default}
+button.primary{background:var(--b);color:#04121f;border-color:transparent}
+button.primary:hover:enabled{background:#62bbff;color:#04121f}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.controls,.viewer,aside,dialog{background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.controls{padding:.9rem 1.1rem;margin-bottom:.9rem}
+.controls>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.controls strong{font-size:1.05rem}
+.controls strong,.controls span,.metrics span,.metrics b{display:block}
+.controls span,footer,.info p,.title span,.metrics span{font-size:.875rem;color:var(--text2)}
+header>div:not(.brand){display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+header>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+button,select{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+select{min-width:0}
+button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--bg)}
+@media(max-width:700px){header{align-items:flex-start}h1{font-size:1.28rem}}
+/* fortiches:end */
+main{max-width:1480px;padding-bottom:42px}
+header{padding-inline:0}strong{color:var(--b);letter-spacing:.06em;font-size:14px}
+.line,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.space{margin-right:auto}
+h1{font-size:clamp(28px,3vw,46px);line-height:1.15;letter-spacing:-.04em;margin:22px 0 8px}p{margin:6px 0 16px;max-width:95ch}
+nav{margin:20px 0 12px}article,dialog{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:clamp(12px,1.6vw,24px)}
+section{align-items:flex-end}label{display:grid;gap:4px;min-width:0;font-size:14px;color:var(--text2)}select{font-size:16px}
+#charts{display:grid;grid-template-columns:repeat(var(--panels,5),minmax(0,1fr));gap:14px}
+figure{margin:0;min-width:0;display:grid;grid-template-rows:1fr auto auto;gap:8px}
+figcaption{font-weight:650;align-self:end}canvas{width:100%;display:block;image-rendering:pixelated;cursor:crosshair}
+.plot{position:relative;overflow:hidden;background:#d7e1e6}.plot:after{content:'';position:absolute;pointer-events:none;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:10px;height:10px;border:1px solid white;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000;border-radius:50%}
+.scale{display:flex;align-items:center;gap:6px;font-size:12px}.scale i{height:7px;flex:1}
+#stats{margin:16px 0;gap:8px 26px;color:var(--text2)}b{color:var(--b)}.warn{color:var(--a)}
+#point{font-variant-numeric:tabular-nums;background:var(--panel2);padding:10px;margin:12px 0;font-size:14px}
+aside{border-left:4px solid var(--a);padding-left:16px;margin:24px 0;max-width:100ch}
+small,footer,nav span{font-size:14px;color:var(--text2)}dialog{overflow:auto;max-width:min(94vw,700px);max-height:85dvh;color:inherit}dialog::backdrop{background:#102e43aa}
+[hidden]{display:none!important}a{color:var(--b)}h2{font-size:20px;margin:12px 0 6px}
+@media(max-width:1100px){#charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#charts{grid-template-columns:1fr}section label{width:100%}button,select{font-size:14px}}
+</style>
+<main>
+<header><strong>LES FORTICHES</strong><span class="space">1.2 &nbsp; / &nbsp; Fill the Gaps</span><button id="info" data-t="protocol"></button><button id="lang"></button></header>
+<h1 data-t="title"></h1><p data-t="lead"></p>
+<nav><button id="time" data-t="temporal"></button><button id="local" data-t="local"></button><span id="question"></span></nav>
+<article>
+<section>
+<label id="cohortLabel"><span data-t="cohort"></span><select id="cohort"></select></label>
+<label><span data-t="frame"></span><select id="frame"></select></label>
+<label><span id="type"></span><select id="method"></select></label>
+<label id="stage"><span data-t="sampled"></span><select id="phase"></select></label>
+<button id="example" data-t="caseStudy"></button><button id="miss" data-t="miss"></button>
+</section>
+<div class="line" id="stats" aria-live="polite"></div>
+<div id="charts"></div>
+<div class="line" id="point" aria-live="polite"></div>
+<small id="hint"></small>
+</article>
+<aside><strong data-t="results"></strong><p id="finding"></p></aside>
+<footer>SICM &nbsp; · &nbsp; 300 × 200 px &nbsp; · &nbsp; Images.zip &nbsp; · &nbsp; Zenodo 24306933 &nbsp; · &nbsp; Matplotlib Viridis / Inferno</footer>
+</main>
+<dialog id="notes"><div class="line"><strong class="space" data-t="protocol"></strong><button id="close" data-t="close"></button></div>
+<p data-t="sicm"></p><p data-t="psnr"></p><h2 data-t="temporal"></h2><p data-t="autoNote"></p><h2 data-t="weighted"></h2><p data-t="timeNote"></p><p data-t="phaseNote"></p><p data-t="rowNote"></p>
+<h2 data-t="local"></h2><p data-t="localNote"></p><p data-t="guide"></p>
+<a href="https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/1f534a229ef7a149782220b2094428c85e434ff6" target="_blank" rel="noopener" data-t="source"></a> · auto.csv · results/temporal/frames.csv · app/predictions.json.gz</dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const {frames,palettes,copy}=JSON.parse(document.getElementById('data').textContent);
+const names=Object.keys(frames),subset=names.filter(n=>Object.keys(frames[n].local).length);
+const unpack=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const N=60000,W=300;
+const WEIGHTS=[0.39894346935609776,0.24197144565660073,0.05399112742070441,0.0044318616200312655,0.00013383062461474175];
+function smoothRecon(gt,rows,W=300,H=200){
+ // Denoised lines + PCHIP: mirrors src/smooth_recon.py operation by operation (bit-exact).
+ const m=rows.length,s=new Float64Array(m*W),R=WEIGHTS.length-1;
+ for(let j=0;j<m;j++){const o=rows[j]*W;
+  for(let x=0;x<W;x++){let acc=gt[o+x]*WEIGHTS[0];
+   for(let k=1;k<=R;k++){let l=x-k,r=x+k;if(l<0)l=-l-1;if(r>W-1)r=2*W-1-r;acc=acc+(gt[o+l]+gt[o+r])*WEIGHTS[k]}
+   s[j*W+x]=acc}}
+ const d=new Float64Array(m*W),sign=v=>v>0?1:v<0?-1:v===0?0:NaN;
+ for(let x=0;x<W;x++){
+  const S=j=>s[j*W+x],h=j=>rows[j+1]-rows[j],del=j=>(S(j+1)-S(j))/h(j);
+  if(m===2){d[x]=del(0);d[W+x]=del(0);continue}
+  for(let j=1;j<m-1;j++){const h0=h(j-1),h1=h(j),d0=del(j-1),d1=del(j),w1=2*h1+h0,w2=h1+2*h0;
+   d[j*W+x]=(d0*d1)>0?(w1+w2)/(w1/d0+w2/d1):0}
+  for(const [end,ha,hb,da,db] of [[0,h(0),h(1),del(0),del(1)],[m-1,h(m-2),h(m-3),del(m-2),del(m-3)]]){
+   let e=((2*ha+hb)*da-ha*db)/(ha+hb);
+   if(sign(e)!==sign(da))e=0;
+   if(sign(da)!==sign(db)&&Math.abs(e)>Math.abs(3*da))e=3*da;
+   d[end*W+x]=e}}
+ const out=new Float64Array(H*W);
+ for(let j=0;j<m-1;j++){const a=rows[j],b=rows[j+1];if(b-a<2)continue;const hj=b-a;
+  for(let y=a+1;y<b;y++){const t=(y-a)/hj,u=1-t,h00=(1+2*t)*u*u,h10=t*u*u,h01=t*t*(3-2*t),h11=t*t*(t-1);
+   for(let x=0;x<W;x++){const p=s[j*W+x]*h00+hj*d[j*W+x]*h10+s[(j+1)*W+x]*h01+hj*d[(j+1)*W+x]*h11;
+    out[y*W+x]=Math.min(Math.max(p,0),65535)}}}
+ for(const y of rows)for(let x=0;x<W;x++)out[y*W+x]=gt[y*W+x];
+ return out}
+function decode(name,key,local,first){
+ const f=frames[name],gt=unpack(f.gt,Uint16Array),r=local?f.local[key]:f[key];
+ const rec=Float64Array.from(gt),seen=new Uint8Array(N),sample=new Uint8Array(N),aux=new Float64Array(N);
+ if(local){
+  const mask=unpack(r.mask,Uint8Array),mu=unpack(r.mean,Float64Array),width=unpack(r.half,Float64Array);
+  for(let i=0,j=0;i<N;i++){
+   if(mask[i>>3]&(1<<(i%8))){rec[i]=mu[j];aux[i]=width[j++]}
+   else seen[i]=sample[i]=1;
+  }
+ }else{
+  for(const y of r.rows)seen.fill(1,y*W,(y+1)*W);
+  for(const y of first==="before"?r.before:first?r.first:r.rows)sample.fill(1,y*W,(y+1)*W);
+  rec.set(smoothRecon(gt,r.rows));
+  if(r.risk)for(let y=0;y<200;y++)aux.fill(r.risk[y],y*W,(y+1)*W);
+ }
+ const err=rec.map((v,i)=>Math.abs(v-gt[i])),values=[];
+ for(let i=0;i<N;i++)if(!seen[i]){values.push(err[i]);if(local)values.push(aux[i])}
+ const cap=values.length?Math.max(1,Math.ceil(Float64Array.from(values).sort()[Math.floor(.99*(values.length-1))])):0;
+ return {gt,rec,seen,sample,aux,err,cap,r};
+}
+const $=id=>document.getElementById(id);
+const example=names.find(n=>n.includes('06-09_')&&n.includes('__0017.'));
+let lang='en',local=false,arm='auto',pattern='random_50',name=example,first=false,x=150,y=100,view,t;
+const fmt=(n,d=0)=>n.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d});
+function options(id,list,value){
+ $(id).replaceChildren(...list.map(([k,label])=>new Option(label,k)));
+ $(id).value=value;
+}
+const plots=Array.from({length:5},(_,i)=>{
+ const fig=document.createElement('figure');
+ fig.innerHTML='<figcaption></figcaption><div class="plot"><canvas width="300" height="200" tabindex="0"></canvas></div><div class="scale"></div>';
+ $('charts').append(fig);
+ const c=fig.querySelector('canvas');
+ c.onpointermove=c.onclick=e=>{
+  const b=c.getBoundingClientRect();
+  x=Math.max(0,Math.min(299,Math.floor((e.clientX-b.left)*300/b.width)));
+  y=Math.max(0,Math.min(199,Math.floor((e.clientY-b.top)*200/b.height)));
+  inspect();
+ };
+ c.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();
+  x=Math.max(0,Math.min(299,x+(e.key==='ArrowRight')-(e.key==='ArrowLeft')));
+  y=Math.max(0,Math.min(199,y+(e.key==='ArrowDown')-(e.key==='ArrowUp')));
+  inspect();
+ };
+ return {fig,c};
+});
+function paint(i,label,a,max,mask){
+ const {fig,c}=plots[i],pal=palettes[+(i>=3)];
+ fig.hidden=!max;
+ if(!max)return;
+ c.setAttribute('aria-label',label+' · '+t.inspect);
+ fig.firstChild.textContent=label;
+ const ctx=c.getContext('2d'),im=ctx.createImageData(300,200);
+ for(let j=0;j<N;j++){
+  const rgb=mask&&!mask[j]?[185,197,203]:pal[Math.min(255,Math.max(0,Math.round(a[j]*255/max)))];
+  im.data.set(rgb,4*j);im.data[4*j+3]=255;
+ }
+ ctx.putImageData(im,0,0);
+ const colors=pal.filter((_,k)=>k%15===0).map(v=>'rgb('+v+')');
+ fig.lastChild.innerHTML='0 <i style="background:linear-gradient(to right,'+colors.join(',')+')"></i>'+fmt(max);
+}
+function inspect(){
+ const i=y*W+x,{gt,rec,seen,err,aux,r}=view;
+ $('charts').style.setProperty('--x',(x+.5)/3+'%');
+ $('charts').style.setProperty('--y',(y+.5)/2+'%');
+ const parts=['x '+x+' · y '+y, t.original+' '+fmt(gt[i]),t.reconstruction+' '+fmt(rec[i],1),t.error+' '+fmt(err[i],1)];
+ if(local)parts.push(seen[i]?t.pixels:t.half+' ±'+fmt(aux[i],1));
+ else if(r.risk)parts.push(t.risk+' '+fmt(aux[i],1));
+ $('point').textContent=parts.join('   |   ');
+}
+function render(){
+ t=copy[lang];document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
+ $('lang').textContent=lang==='fr'?'English':'Français';
+ $('time').setAttribute('aria-pressed',!local);$('local').setAttribute('aria-pressed',local);
+ $('question').textContent=local?t.localQuestion:t.question;
+ if(local&&!subset.includes(name))name=subset[0];
+ const group=frames[name].group;
+ const modern=arm==='auto'||arm==='fixed';
+ if(!modern&&first==='before')first=false;
+ $('cohortLabel').hidden=$('example').hidden=local;
+ $('miss').hidden=local||arm!=='weighted';
+ options('cohort',[['folds',t.folds],['june_test',t.june_test]],group);
+ $('finding').textContent=local?t.localFinding:modern?t.autoFinding:t.finding;
+ $('hint').textContent=local?t.guide:modern?t.autoGuide:t.phaseNote+' '+t.rowNote;
+ $('stage').hidden=local;
+ $('type').textContent=local?t.mask:t.method;
+ options('frame',(local?subset:names.filter(n=>frames[n].group===group)).map(n=>[n,n.slice(7,17)+' · '+n.slice(18,26).replaceAll('-',':')+' · #'+n.slice(28,32)]),name);
+ options('phase',[['final',t.final],...(modern?[['before',t.before]]:[]),['first',t.first]],first==='before'?'before':first?'first':'final');
+ options('method',local?Object.keys(frames[name].local).map(k=>{
+  const [p,q]=k.split('_');return [k,t[p]+(q?' · '+q+' %':'')];
+ }):[['auto',t.auto],['fixed',t.fixed],...(group==='june_test'?[['weighted',t.weighted],['grid',t.grid]]:[])],local?pattern:arm);
+ view=decode(name,local?pattern:arm,local,first);
+ const {gt,rec,sample,seen,err,aux,r,cap}=view;
+ const count=seen.reduce((a,b)=>a+b,0);
+ const score=r.score===null?t.excluded:t.score+' <b class="'+(!local&&r.score<40?'warn':'')+'">'+fmt(r.score,3)+' dB</b>';
+ $('stats').innerHTML='<span>'+(local?t.pixels:t.rows+' · '+t.final)+' <b>'+fmt(local?count:count/W)+' / '+fmt(local?N:200)+' · '+fmt(count/N*100,1)+' %</b></span><span>'+score+'</span>'+(local?'<span>'+t.coverage+' <b>'+fmt(r.coverage*100,2)+' %</b></span>':'');
+ if(!local&&modern){
+  $('stats').innerHTML+='<span>'+t.extra+' <b>+'+(r.rows.length-r.before.length)+'</b></span>';
+  if(r.score!==null)$('stats').innerHTML+='<span>'+t.joint+' <b>'+(r.score>=40&&count/W<80?'✓':'×')+'</b></span>';
+ }
+ $('charts').style.setProperty('--panels',local||r.risk?5:cap?4:3);
+ paint(0,t.original,gt,65535);
+ paint(1,(local?t.pixels:t.sampled+' · '+(first==='before'?t.before:first?t.first:t.final)+' ('+(first==='before'?r.before:first?r.first:r.rows).length+')'),gt,65535,sample);
+ paint(2,t.reconstruction,rec,65535);
+ paint(3,t.error,err,cap);
+ paint(4,local?t.half:t.risk,aux,local?cap:r.risk?Math.ceil(Math.max(...r.risk)):0);
+ inspect();
+}
+$('lang').onclick=()=>{lang=lang==='fr'?'en':'fr';render()};
+$('info').onclick=()=>$('notes').showModal();$('close').onclick=()=>$('notes').close();
+let lastTemporal=name,lastPixel=subset[0];
+$('time').onclick=()=>{if(local){lastPixel=name;name=lastTemporal;local=false;render()}};
+$('local').onclick=()=>{if(!local){lastTemporal=name;name=lastPixel;local=true;render()}};
+$('example').onclick=()=>{name=example;arm='auto';first=false;render()};
+$('cohort').onchange=e=>{
+ name=names.find(n=>frames[n].group===e.target.value&&frames[n].auto.score!==null);
+ if(!frames[name][arm])arm='auto';
+ render();
+};
+$('frame').onchange=e=>{name=e.target.value;render()};
+$('method').onchange=e=>{if(local)pattern=e.target.value;else arm=e.target.value;render()};
+$('phase').onchange=e=>{first=e.target.value==='before'?'before':e.target.value==='first';render()};
+$('miss').onclick=()=>{
+ const i=names.indexOf(name)+1;
+ arm='weighted';first=false;
+ name=names.slice(i).concat(names.slice(0,i)).find(n=>frames[n].weighted&&frames[n].weighted.score!==null&&frames[n].weighted.score<40);
+ render();
+};
+render();
+</script></html>

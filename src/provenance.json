@@ -1,0 +1,114 @@
+{
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:50:58) [GCC 12.3.0]",
+  "versions": {
+    "scipy": "1.15.2",
+    "numpy": "1.26.4",
+    "scikit-image": "0.26.0",
+    "tifffile": "2026.3.3",
+    "pandas": "2.3.2",
+    "imageio": "2.37.3",
+    "pillow": "11.1.0",
+    "pytest": "9.0.2",
+    "matplotlib": "3.10.6"
+  },
+  "cv2": "4.11.0",
+  "official_repo": "https://github.com/KalininGroup/2026_ML_for_Microscopy",
+  "official_commit": "1f534a229ef7a149782220b2094428c85e434ff6",
+  "sha256": {
+    "scar.py": "039e7e5ac118aa8a37987539084a7bed9f4aef6ba1fa830d7fec3ea0c0e9cf59",
+    "evaluate.py": "817eb4631c6b6164a1544a43c4affbf852c2cb39a4c2c53296a83178093c6f09",
+    "Images.zip": "1b1ff55719739388806e37cb6f662b7e8c458384fc2684a75534fddde82251c1",
+    "model.json": "86a35ed130687d36a35e63c3d0a75fc897d591cf65d0f28afa57036784fd8a41",
+    "al.png": "b3f7f6ec956a053eb3f8936436fa470aefe24e21505abdd1a0d1a9b4f8eb43ee",
+    "hybrid.py": "9ca0170e595d2245e1686a6c7bbb85b470aeaa2992fcda5e6cd35e8866fa9697",
+    "check_stem.py": "477c8f139209a626b0545b3c8410feb74b6e9798095acd3bbce8b73434b04a16",
+    "extend_sicm.py": "a5a7e2c3768cb06598df90e54b52316bbc164801496b7c3ff61b812dc53a92b3",
+    "predict_sicm.py": "dabe2bbd0b64876c30079db78d879a031ccdd539b0cdb7d0eeb911856e20e006",
+    "fillgaps/reconstruct.py": "9fb163db10a682dccb765426b178bd884e04e45622ca9cbf83e0c3356bb32f8f",
+    "fillgaps/lattice.py": "37635780f46ea909d2759d57952e77d425964f9c06b6929b2648ad41aff9a58c",
+    "local_scale.py": "f246de72f0cdc9feb0069e18f23e678e3d3ed9ddc7ace6c8fe5fd6e19aff93bd",
+    "local.json": "e90a8b8638f3bbdf1a14914e91e82408a92da49b6e91ae451e3cea5a478b8bde",
+    "verify_rows.py": "d196c0b3423dbe7fd98429a3288cfefd9073026e06be4b5778a39c214800f363",
+    "replay_rows.py": "9e2b796fe50f7c28fc0c8f4ae7bea127d23f38839e29695f63825807f57c832a",
+    "measure_rows.py": "6f955a6f302d4bc8e0d3b96884625b96dac3a8ef01083271ce8be1eb1fd234fc",
+    "stop_rows.py": "6137695b28f90947cf7abba77ce3976181140f962e6437bfbfdf0f6e30b6ef15",
+    "scan_rows.py": "6e8969fee8a937a38c8c1bbfbefc7a2c79dada4126112ef08409e07c23370c5a",
+    "stop.json": "a7df6384bb995facba51477250312f912aefe5e87ce9e97f0c52de8f7da26581",
+    "early_stop.py": "7e16eb1143ebbe94da999a62689264364864b8526eaba8e500469cfc24df2d5b",
+    "early_data.py": "05e72358aed6db3977c913646023651e5b00f185f1b84c7bcc879fcf9a19fa65",
+    "audit_early.py": "cfe2a4a0a75d4b9f441c6ce5abc96a3230ab6fd881b1236e911e8d6c40b7bf24",
+    "early.json": "122ae6164f74c7353ce9595a46d3a7cc211a9dbe552764e553de29ece2a01684",
+    "fit_time.py": "a371e7a3f7c3b244b8d32422a2c0f4ca3f237bd4e003ede8185598e1eac4d44d",
+    "run_time.py": "5ee1803e3610efab19f4947722d0b700bcc8053d1a84b8e639b031617ca73379",
+    "score_time.py": "770dfd01c4db6d1cdeb4c563b7f5ad39d8ae73e1bde3eb1bfe7bce5a6587119d",
+    "time_plan.py": "d43a31f0da1373bba825e38a66ccf79036629e0ed41e920f8383a0fd3f5ad9da",
+    "time.json": "672a8023d11897cd7251fe208fd5f90af30817bcdcc8d3ea265b1c14c77d1b04"
+  },
+  "source_zip_sha256": "e03e7ded8e1566c1f9feefae7d3fe8511519c9ee96b5657586c5f01cd9394602",
+  "fft_workers": 2,
+  "draws": 8,
+  "seed": 42,
+  "mask_seed_start": 1200,
+  "extension_seed_start": 1500,
+  "stem_seed": 1712,
+  "workers": 8,
+  "stem_workers": 3,
+  "OPENBLAS_NUM_THREADS": 1,
+  "OMP_NUM_THREADS": 1,
+  "fresh_seed_start": 1800,
+  "stem_holdout_seed": 921,
+  "stem_validation_gain": 0.1,
+  "stem_holdout_fraction": 0.2,
+  "row_scan": {
+    "jobs": 4,
+    "budgets": [
+      26,
+      51,
+      76,
+      101,
+      126,
+      151,
+      176
+    ],
+    "targets": [
+      35,
+      40,
+      45
+    ],
+    "lower_quantile": 0.2,
+    "reconstruction": "linear"
+  },
+  "early_stop": {
+    "reserve_dB": 1,
+    "calibration": 16,
+    "development": 95,
+    "extra": 223,
+    "workers": 4
+  },
+  "temporal": {
+    "target_db": 40,
+    "training_days": [
+      4,
+      5,
+      9,
+      10
+    ],
+    "evaluation_days": [
+      11,
+      16,
+      17
+    ],
+    "month": "2020-06",
+    "workers": 4,
+    "step": 10,
+    "change_threshold": 0.8,
+    "training_offset_db": -1.5,
+    "quantile": 0.05,
+    "trial_gains": [
+      0.6,
+      0.8,
+      1.0
+    ],
+    "clip_db": 2.5
+  }
+}

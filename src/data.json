@@ -1,0 +1,38 @@
+{
+  "graphene_d50.npz": {
+    "url": "https://raw.githubusercontent.com/aamirmalik-dr/stem-atom-finder/9eba1a33a381547853c73f9cf9d2b289258a2ab2/data/sample/graphene_d50.npz",
+    "sha256": "17353afd043b1faae865020094a91eb420f72460351032880335674d19ba8902"
+  },
+  "mos2_d50.npz": {
+    "url": "https://raw.githubusercontent.com/aamirmalik-dr/stem-atom-finder/9eba1a33a381547853c73f9cf9d2b289258a2ab2/data/sample/mos2_d50.npz",
+    "sha256": "2789211d0c3d4ca786c6b17a862b51df65702d7f9c68e0cda7ddfa6c77b8d152"
+  },
+  "srtio3_d125.npz": {
+    "url": "https://raw.githubusercontent.com/aamirmalik-dr/stem-atom-finder/9eba1a33a381547853c73f9cf9d2b289258a2ab2/data/sample/srtio3_d125.npz",
+    "sha256": "8216ac3eac21a4a9e9515f39d58f56b14030655942869de4a2e6b0e95eeae269"
+  },
+  "fcc110_d10.npz": {
+    "url": "https://raw.githubusercontent.com/aamirmalik-dr/stem-atom-finder/9eba1a33a381547853c73f9cf9d2b289258a2ab2/data/sample/fcc110_d10.npz",
+    "sha256": "50e348b7bf4ed51bf5af7be0dc1f09c757a10f48613a61010585d2ee12fa64a1"
+  },
+  "al.png": {
+    "url": "https://raw.githubusercontent.com/aamirmalik-dr/stem-atom-finder/9eba1a33a381547853c73f9cf9d2b289258a2ab2/data/real/al_001_haadf_wikimedia.png",
+    "sha256": "b3f7f6ec956a053eb3f8936436fa470aefe24e21505abdd1a0d1a9b4f8eb43ee"
+  },
+  "example_catenanes.npy": {
+    "url": "https://raw.githubusercontent.com/AFM-SPM/TopoStats/1a298e48bcfb7c06555652bef310fe030b584147/tests/resources/example_catenanes.npy",
+    "sha256": "1bc58186b6df7386e38011c5af666d1761d635fecc5c1306685e18faee40a868"
+  },
+  "example_rep_int.npy": {
+    "url": "https://raw.githubusercontent.com/AFM-SPM/TopoStats/1a298e48bcfb7c06555652bef310fe030b584147/tests/resources/example_rep_int.npy",
+    "sha256": "e31b19e7c808fdb08aa9605e9bf461515d1d3b27711ae29f88a98a0e97dc5d19"
+  },
+  "test_ADF_cropped.hdf5": {
+    "url": "https://raw.githubusercontent.com/atomap-dev/atomap/544f7adfcd5c1959c29430ee02f6cdb465502d15/atomap/tests/datasets/test_ADF_cropped.hdf5",
+    "sha256": "18265d654b6e36d0575dcff14aaf0dbdd65236ade92e1383d4a6cd0c70bf0cdb"
+  },
+  "test_ABF_cropped.hdf5": {
+    "url": "https://raw.githubusercontent.com/atomap-dev/atomap/544f7adfcd5c1959c29430ee02f6cdb465502d15/atomap/tests/datasets/test_ABF_cropped.hdf5",
+    "sha256": "cc975b58b2179dcb543fccb6796f10b7e24e372614fb63d51e0f782c5a7bc4a6"
+  }
+}

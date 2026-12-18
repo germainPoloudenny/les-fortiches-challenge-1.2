@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+Images.zip
+/data/
+/temporal/
+/surface/
+*.npz
+
+/results/Fill-the-Gaps*.html
+.venv/

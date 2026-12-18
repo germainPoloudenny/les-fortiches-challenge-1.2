@@ -1,0 +1,6 @@
+-r src/requirements.txt
+h5py>=3.9
+nbformat>=5.9
+nbclient>=0.9
+ipykernel>=6.28
+jupyterlab>=4
