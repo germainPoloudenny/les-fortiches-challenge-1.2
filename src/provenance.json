@@ -39,10 +39,14 @@
     "audit_early.py": "cfe2a4a0a75d4b9f441c6ce5abc96a3230ab6fd881b1236e911e8d6c40b7bf24",
     "early.json": "122ae6164f74c7353ce9595a46d3a7cc211a9dbe552764e553de29ece2a01684",
     "fit_time.py": "a371e7a3f7c3b244b8d32422a2c0f4ca3f237bd4e003ede8185598e1eac4d44d",
-    "run_time.py": "5ee1803e3610efab19f4947722d0b700bcc8053d1a84b8e639b031617ca73379",
+    "run_time.py": "68689a5c4fc0fc6e5296a8485a6b706ecc2a2b09bad5d2ea20a4c6772bd47230",
     "score_time.py": "770dfd01c4db6d1cdeb4c563b7f5ad39d8ae73e1bde3eb1bfe7bce5a6587119d",
-    "time_plan.py": "d43a31f0da1373bba825e38a66ccf79036629e0ed41e920f8383a0fd3f5ad9da",
-    "time.json": "672a8023d11897cd7251fe208fd5f90af30817bcdcc8d3ea265b1c14c77d1b04"
+    "time_plan.py": "1984122dab1229ce2737ad9f983e1243acb2a390a99eadce88eae45d11228a95",
+    "time.json": "672a8023d11897cd7251fe208fd5f90af30817bcdcc8d3ea265b1c14c77d1b04",
+    "smooth_recon.py": "d6592d6d4a68bf3352b6c24e04bcefc950f50c89b7453102adc8f4dc378ffda5",
+    "guided.py": "7d885ea4ffca49042523ce1cd9539435b5318f0b6cb605e7fc50537d02d0b03d",
+    "benchmark_guided.py": "e0e69ae0efe16c225ca09f98e12934c5eff07714696bd0bc22d6e27211170f42",
+    "matched.py": "b5d9fdb03a7ff92d9227a0f475d8020c3f241733f9dae7850e1aa466c074dd85"
   },
   "source_zip_sha256": "e03e7ded8e1566c1f9feefae7d3fe8511519c9ee96b5657586c5f01cd9394602",
   "fft_workers": 2,

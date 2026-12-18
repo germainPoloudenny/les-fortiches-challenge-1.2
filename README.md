@@ -8,7 +8,7 @@ This work builds on **FillGaps**, shared by Arnaud Demortière, and uses the mas
 
 Open [Demo.ipynb](Demo.ipynb) to see the tables and plots without downloading the images. The notebook reads the supplied CSV files in [results/temporal](results/temporal/) and [results/surface](results/surface/).
 
-The automatic line selection policy (`auto`) starts each day with a complete frame. On subsequent frames it starts with 26 evenly spaced lines, samples additional lines in batches and estimates when to stop. The gaps are filled by shape-preserving cubic interpolation (PCHIP) between measured lines that are first lightly smoothed along the fast axis (Gaussian, σ = 1 pixel); measured pixels are kept exactly. At the same lines, this raises the mean PSNR on hidden pixels from 42.79 dB (linear interpolation) to 43.56 dB and the minimum from 40.01 dB to 40.55 dB, with narrower 90% intervals at the same coverage.
+The automatic line selection policy (`auto`) starts each day with a complete frame. On subsequent frames it starts with 26 evenly spaced lines, samples additional lines in batches and estimates when to stop. We smooth each measured line with a Gaussian kernel (σ = 1 pixel) and use shape-preserving cubic interpolation (PCHIP) to fill the gaps. Measured pixels retain their original values. With the same measured lines, smoothed PCHIP raised mean PSNR on hidden pixels from 42.79 to 43.56 dB and minimum PSNR from 40.01 to 40.55 dB. The 90% prediction intervals narrowed by about 6%, with little change in coverage.
 
 | Measure | Local SICM simulation |
 |---|---:|
@@ -35,7 +35,7 @@ Run these commands from the same directory. Use fresh output directories for eac
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -m pytest -q tests
+python -m pytest -q tests app/test_viewer.py
 python src/benchmark_guided.py Images.zip temporal
 python src/matched.py Images.zip temporal
 python src/materials.py data surface --fetch
