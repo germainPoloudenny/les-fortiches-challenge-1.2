@@ -27,7 +27,7 @@ python -m pip install -r requirements.txt
 python run.py --archive Images.zip
 ```
 
-The app opens a local page where you can compare sampled lines, reconstructions and errors. Add `--no-browser` to generate `results/Fill-the-Gaps.html` and open it manually. The generated page contains image data and stays local.
+The app opens a local page where you can compare sampled lines, reconstructions and errors. In the viewer, click **Compare reconstructions** and select a frame to inspect linear interpolation and smoothed PCHIP side by side on the same measured lines. Add `--no-browser` to generate `results/Fill-the-Gaps.html` and open it manually. The generated page contains image data and stays local.
 
 ## Reproduce the experiments
 

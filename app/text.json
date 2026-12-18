@@ -76,7 +76,15 @@
     "caption1": "Le coût inclut les balayages complets. Seules les trames avec des pixels masqués permettent de vérifier la cible de 40 dB.",
     "caption2": "Chaque point représente une trame évaluée. La moyenne de chaque cohorte reste sous 40 % des lignes, mais certaines trames demandent 80 lignes ou plus.",
     "caption3": "Avec la marge, les deux trames passent au-dessus de 40 dB après 3 lignes de plus le 5 juin et 5 le 9 juin. Seule celle du 5 juin reste sous 80 lignes.",
-    "exploratory": "Comparaison exploratoire sur des dates déjà utilisées pour le réglage."
+    "exploratory": "Comparaison exploratoire sur des dates déjà utilisées pour le réglage.",
+    "compareRecon": "Comparer les reconstructions",
+    "linear": "Linéaire",
+    "cubic": "PCHIP avec lissage",
+    "pairQuestion": "Même trame et mêmes lignes mesurées · Grille automatique",
+    "pairHint": "Erreur absolue sur les pixels masqués. Les deux cartes utilisent la même échelle (99ᵉ percentile). Seules les lignes masquées changent.",
+    "pairFinding": "Sur les 382 trames partiellement acquises, le PSNR moyen passe de 42,79 à 43,56 dB à lignes mesurées identiques.",
+    "prev": "Précédente",
+    "next": "Suivante"
   },
   "en": {
     "title": "Which lines should we scan?",
@@ -155,6 +163,14 @@
     "caption1": "Scan cost includes full scans. Only frames with masked pixels can be scored against the 40 dB target.",
     "caption2": "Each point represents one scored frame. Both cohorts average less than 40% of lines scanned, but some frames require 80 lines or more.",
     "caption3": "Both frames exceed 40 dB with the extra margin of 3 lines on 5 June and 5 lines on 9 June. Only the 5 June frame stays below 80 lines.",
-    "exploratory": "Exploratory comparison on dates already used to tune the approach."
+    "exploratory": "Exploratory comparison on dates already used to tune the approach.",
+    "compareRecon": "Compare reconstructions",
+    "linear": "Linear",
+    "cubic": "Smoothed PCHIP",
+    "pairQuestion": "Same frame and measured lines · Automatic policy",
+    "pairHint": "Absolute error on hidden pixels. Both maps use the same scale (99th percentile). Only the hidden lines change.",
+    "pairFinding": "Across 382 partially sampled frames, mean PSNR rose from 42.79 to 43.56 dB with the same measured lines.",
+    "prev": "Previous",
+    "next": "Next"
   }
 }

@@ -42,10 +42,19 @@ button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--
 @media(max-width:700px){header{align-items:flex-start}h1{font-size:1.28rem}}
 /* fortiches:end */
 main{max-width:1480px;padding-bottom:42px}
-header{padding-inline:0}strong{color:var(--b);letter-spacing:.06em;font-size:14px}
+header{padding:0 0 1rem}
 .line,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.space{margin-right:auto}
-h1{font-size:clamp(28px,3vw,46px);line-height:1.15;letter-spacing:-.04em;margin:22px 0 8px}p{margin:6px 0 16px;max-width:95ch}
-nav{margin:20px 0 12px}article,dialog{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:clamp(12px,1.6vw,24px)}
+p{margin:6px 0 12px;max-width:95ch}
+.brand p{margin:0}
+#stats{font-variant-numeric:tabular-nums}
+#stats .gain{color:var(--ok)}
+#charts.paired{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px;margin:auto}
+#charts.paired figure{grid-template-rows:auto auto auto}
+#charts.paired figure{justify-items:center;--width:min(100%,clamp(240px,36vh,460px))}
+#charts.paired .plot,#charts.paired .scale{width:var(--width)}
+#charts.paired figcaption{font-size:.92rem;text-align:center}
+@media(max-width:580px){#charts.paired{gap:8px}#charts.paired figcaption{font-size:.78rem}}
+nav{margin:12px 0}article,dialog{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:clamp(12px,1.6vw,24px)}
 section{align-items:flex-end}label{display:grid;gap:4px;min-width:0;font-size:14px;color:var(--text2)}select{font-size:16px}
 #charts{display:grid;grid-template-columns:repeat(var(--panels,5),minmax(0,1fr));gap:14px}
 figure{margin:0;min-width:0;display:grid;grid-template-rows:1fr auto auto;gap:8px}
@@ -54,21 +63,23 @@ figcaption{font-weight:650;align-self:end}canvas{width:100%;display:block;image-
 .scale{display:flex;align-items:center;gap:6px;font-size:12px}.scale i{height:7px;flex:1}
 #stats{margin:16px 0;gap:8px 26px;color:var(--text2)}b{color:var(--b)}.warn{color:var(--a)}
 #point{font-variant-numeric:tabular-nums;background:var(--panel2);padding:10px;margin:12px 0;font-size:14px}
-aside{border-left:4px solid var(--a);padding-left:16px;margin:24px 0;max-width:100ch}
+aside p{display:inline;margin-left:10px}aside{border-left:4px solid var(--a);padding-left:16px;margin:14px 0;padding:10px 16px;max-width:100%}
 small,footer,nav span{font-size:14px;color:var(--text2)}dialog{overflow:auto;max-width:min(94vw,700px);max-height:85dvh;color:inherit}dialog::backdrop{background:#102e43aa}
 [hidden]{display:none!important}a{color:var(--b)}h2{font-size:20px;margin:12px 0 6px}
 @media(max-width:1100px){#charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#charts{grid-template-columns:1fr}section label{width:100%}button,select{font-size:14px}}
 </style>
 <main>
-<header><strong>LES FORTICHES</strong><span class="space">1.2 &nbsp; / &nbsp; Fill the Gaps</span><button id="info" data-t="protocol"></button><button id="lang"></button></header>
-<h1 data-t="title"></h1><p data-t="lead"></p>
-<nav><button id="time" data-t="temporal"></button><button id="local" data-t="local"></button><span id="question"></span></nav>
+<header><div class="brand"><span class="tag">LES FORTICHES · CHALLENGE 1.2</span>
+<h1 data-t="title"></h1><p class="sub" data-t="lead"></p></div>
+<div><button id="info" data-t="protocol"></button><button id="lang"></button></div></header>
+<nav><button id="time" data-t="temporal"></button><button id="compare" data-t="compareRecon"></button><button id="local" data-t="local"></button><span id="question"></span></nav>
 <article>
 <section>
 <label id="cohortLabel"><span data-t="cohort"></span><select id="cohort"></select></label>
 <label><span data-t="frame"></span><select id="frame"></select></label>
-<label><span id="type"></span><select id="method"></select></label>
+<div class="actions"><button id="prev" data-t="prev"></button><button id="next" data-t="next"></button></div>
+<label id="methodLabel"><span id="type"></span><select id="method"></select></label>
 <label id="stage"><span data-t="sampled"></span><select id="phase"></select></label>
 <button id="example" data-t="caseStudy"></button><button id="miss" data-t="miss"></button>
 </section>
@@ -137,8 +148,34 @@ function decode(name,key,local,first){
  const cap=values.length?Math.max(1,Math.ceil(Float64Array.from(values).sort()[Math.floor(.99*(values.length-1))])):0;
  return {gt,rec,seen,sample,aux,err,cap,r};
 }
+// Only the two measured boundary rows enter each linear estimate.
+function compareRows({gt,seen,r,err}){
+ const linear=new Float64Array(N),errors=new Float64Array(N),values=[];
+ let min=Infinity,max=-Infinity,sse=0,n=0;
+ for(let j=1;j<r.rows.length;j++){
+  const a=r.rows[j-1],b=r.rows[j];
+  for(let row=a;row<=b;row++){
+   const f=(row-a)/(b-a);
+   for(let col=0;col<W;col++){
+    const v=gt[a*W+col];
+    linear[row*W+col]=v+f*(gt[b*W+col]-v);
+   }
+  }
+ }
+ for(let i=0;i<N;i++){
+  min=Math.min(min,gt[i]);max=Math.max(max,gt[i]);
+  if(seen[i])continue;
+  const e=errors[i]=Math.abs(gt[i]-linear[i]);
+  values.push(e,err[i]);sse+=e*e;n++;
+ }
+ if(!n)return null;
+ const score=10*Math.log10((max-min)**2*n/sse);
+ const cap=Math.max(1,Math.ceil(Float64Array.from(values).sort()[Math.floor(.99*(values.length-1))]));
+ return {linear,errors,score,cap};
+}
 const $=id=>document.getElementById(id);
 const example=names.find(n=>n.includes('06-09_')&&n.includes('__0017.'));
+let comparing=false;
 let lang='en',local=false,arm='auto',pattern='random_50',name=example,first=false,x=150,y=100,view,t;
 const fmt=(n,d=0)=>n.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d});
 function options(id,list,value){
@@ -165,8 +202,8 @@ const plots=Array.from({length:5},(_,i)=>{
  };
  return {fig,c};
 });
-function paint(i,label,a,max,mask){
- const {fig,c}=plots[i],pal=palettes[+(i>=3)];
+function paint(i,label,a,max,mask,isError=i>=3){
+ const {fig,c}=plots[i],pal=palettes[+isError];
  fig.hidden=!max;
  if(!max)return;
  c.setAttribute('aria-label',label+' · '+t.inspect);
@@ -185,16 +222,28 @@ function inspect(){
  $('charts').style.setProperty('--x',(x+.5)/3+'%');
  $('charts').style.setProperty('--y',(y+.5)/2+'%');
  const parts=['x '+x+' · y '+y, t.original+' '+fmt(gt[i]),t.reconstruction+' '+fmt(rec[i],1),t.error+' '+fmt(err[i],1)];
- if(local)parts.push(seen[i]?t.pixels:t.half+' ±'+fmt(aux[i],1));
+ if(view.pair){
+  parts.splice(2,2,t.linear+' '+fmt(view.pair.linear[i],1),'PCHIP '+fmt(rec[i],1),seen[i]?t.pixels:t.error+' '+fmt(view.pair.errors[i],1)+' / '+fmt(err[i],1));
+ }
+ else if(local)parts.push(seen[i]?t.pixels:t.half+' ±'+fmt(aux[i],1));
  else if(r.risk)parts.push(t.risk+' '+fmt(aux[i],1));
  $('point').textContent=parts.join('   |   ');
 }
+function frameList(){
+ return local?subset:names.filter(n=>frames[n].group===frames[name].group);
+}
+function moveFrame(step){
+ const list=frameList(),next=list[list.indexOf(name)+step];
+ if(next){name=next;render()}
+}
+$('prev').onclick=()=>moveFrame(-1);
+$('next').onclick=()=>moveFrame(1);
 function render(){
  t=copy[lang];document.documentElement.lang=lang;
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t[el.dataset.t]);
  $('lang').textContent=lang==='fr'?'English':'Français';
- $('time').setAttribute('aria-pressed',!local);$('local').setAttribute('aria-pressed',local);
- $('question').textContent=local?t.localQuestion:t.question;
+ $('time').setAttribute('aria-pressed',!local&&!comparing);$('compare').setAttribute('aria-pressed',comparing);$('local').setAttribute('aria-pressed',local);
+ $('question').textContent=local?t.localQuestion:comparing?t.pairQuestion:t.question;
  if(local&&!subset.includes(name))name=subset[0];
  const group=frames[name].group;
  const modern=arm==='auto'||arm==='fixed';
@@ -202,11 +251,17 @@ function render(){
  $('cohortLabel').hidden=$('example').hidden=local;
  $('miss').hidden=local||arm!=='weighted';
  options('cohort',[['folds',t.folds],['june_test',t.june_test]],group);
- $('finding').textContent=local?t.localFinding:modern?t.autoFinding:t.finding;
+ $('finding').textContent=local?t.localFinding:comparing?t.pairFinding:modern?t.autoFinding:t.finding;
  $('hint').textContent=local?t.guide:modern?t.autoGuide:t.phaseNote+' '+t.rowNote;
- $('stage').hidden=local;
+ $('stage').hidden=local||comparing;
+ $('methodLabel').hidden=comparing;
+ $('charts').className=comparing?'paired':'';
+ if(comparing)$('hint').textContent=t.pairHint;
  $('type').textContent=local?t.mask:t.method;
- options('frame',(local?subset:names.filter(n=>frames[n].group===group)).map(n=>[n,n.slice(7,17)+' · '+n.slice(18,26).replaceAll('-',':')+' · #'+n.slice(28,32)]),name);
+ const available=frameList();
+ $('prev').disabled=name===available[0];
+ $('next').disabled=name===available[available.length-1];
+ options('frame',available.map(n=>[n,n.slice(7,17)+' · '+n.slice(18,26).replaceAll('-',':')+' · #'+n.slice(28,32)]),name);
  options('phase',[['final',t.final],...(modern?[['before',t.before]]:[]),['first',t.first]],first==='before'?'before':first?'first':'final');
  options('method',local?Object.keys(frames[name].local).map(k=>{
   const [p,q]=k.split('_');return [k,t[p]+(q?' · '+q+' %':'')];
@@ -216,6 +271,23 @@ function render(){
  const count=seen.reduce((a,b)=>a+b,0);
  const score=r.score===null?t.excluded:t.score+' <b class="'+(!local&&r.score<40?'warn':'')+'">'+fmt(r.score,3)+' dB</b>';
  $('stats').innerHTML='<span>'+(local?t.pixels:t.rows+' · '+t.final)+' <b>'+fmt(local?count:count/W)+' / '+fmt(local?N:200)+' · '+fmt(count/N*100,1)+' %</b></span><span>'+score+'</span>'+(local?'<span>'+t.coverage+' <b>'+fmt(r.coverage*100,2)+' %</b></span>':'');
+ if(comparing){
+  const pair=view.pair=compareRows(view);
+  if(pair){
+   const delta=r.score-pair.score;
+   $('stats').innerHTML='<span>'+t.rows+' <b>'+count/W+' / 200</b></span><span>PSNR · '+t.linear+' <b>'+fmt(pair.score,3)+' dB</b></span><span>'+t.cubic+' <b>'+fmt(r.score,3)+' dB</b></span><span>Δ PSNR <b class="'+(delta<0?'warn':'gain')+'">'+(delta>0?'+':'')+fmt(delta,3)+' dB</b></span>';
+   paint(0,t.linear,pair.linear,65535);
+   paint(1,t.cubic,rec,65535);
+   paint(2,t.error+' · '+t.linear,pair.errors,pair.cap,null,true);
+   paint(3,t.error+' · PCHIP',err,pair.cap);
+   plots[4].fig.hidden=true;
+  }else{
+   paint(0,t.full,gt,65535);
+   plots.slice(1).forEach(({fig})=>fig.hidden=true);
+   $('hint').textContent=t.excluded;
+  }
+  inspect();return;
+ }
  if(!local&&modern){
   $('stats').innerHTML+='<span>'+t.extra+' <b>+'+(r.rows.length-r.before.length)+'</b></span>';
   if(r.score!==null)$('stats').innerHTML+='<span>'+t.joint+' <b>'+(r.score>=40&&count/W<80?'✓':'×')+'</b></span>';
@@ -231,8 +303,15 @@ function render(){
 $('lang').onclick=()=>{lang=lang==='fr'?'en':'fr';render()};
 $('info').onclick=()=>$('notes').showModal();$('close').onclick=()=>$('notes').close();
 let lastTemporal=name,lastPixel=subset[0];
-$('time').onclick=()=>{if(local){lastPixel=name;name=lastTemporal;local=false;render()}};
-$('local').onclick=()=>{if(!local){lastTemporal=name;name=lastPixel;local=true;render()}};
+function temporalTab(compare){
+ if(local){lastPixel=name;name=lastTemporal;local=false}
+ comparing=compare;
+ if(compare){arm='auto';first=false}
+ render();
+}
+$('time').onclick=()=>temporalTab(false);
+$('compare').onclick=()=>temporalTab(true);
+$('local').onclick=()=>{if(!local){lastTemporal=name;name=lastPixel;comparing=false;local=true;render()}};
 $('example').onclick=()=>{name=example;arm='auto';first=false;render()};
 $('cohort').onchange=e=>{
  name=names.find(n=>frames[n].group===e.target.value&&frames[n].auto.score!==null);

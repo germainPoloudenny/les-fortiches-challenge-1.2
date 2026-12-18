@@ -6,10 +6,21 @@ const check=String.raw`
 assert.deepEqual(Object.keys(copy.fr).sort(),Object.keys(copy.en).sort());
 for(const m of html.matchAll(/data-t="(\w+)"/g))assert(copy.fr[m[1]]);
 let temporal=0,pixel=0,excluded=0,maxDelta=0;
+let paired=0,linearSum=0,cubicSum=0;
 for(const name of names){
  for(const key of ['fixed','auto',...(frames[name].grid?['grid','weighted']:[]),...Object.keys(frames[name].local)]){
   const local=!['grid','weighted','fixed','auto'].includes(key);
   const {gt,rec,seen,aux,r,cap,err}=decode(name,key,local,false);
+  if(key==='auto'){
+   const pair=compareRows({gt,seen,r,err});
+   if(r.score===null)assert.equal(pair,null);
+   else{
+    assert(pair.cap>0);
+    for(let i=0;i<N;i++)if(seen[i])assert.equal(pair.linear[i],gt[i]);
+    paired++;linearSum+=pair.score;cubicSum+=r.score;
+    if(process.env.EXPORT_LINEAR)console.log(name,pair.score);
+   }
+  }
   let min=65535,max=0,mse=0,n=0,hits=0;
   for(let i=0;i<N;i++){
    min=Math.min(min,gt[i]);max=Math.max(max,gt[i]);
@@ -42,6 +53,9 @@ for(const name of names){
  }
 }
 assert.deepEqual([temporal,pixel,excluded],[1058,112,28]);
+assert.equal(paired,382);
+assert(Math.abs(linearSum/paired-42.79292491)<1e-5);
+assert(Math.abs(cubicSum/paired-43.557731)<1e-5);
 console.log({temporal,pixel,excluded,maxDelta});
 `;
 new Function('document','assert','html','crypto',code.split('const $=')[0]+check)({getElementById:()=>({textContent:data})},assert,html,require('crypto'));
@@ -51,6 +65,15 @@ const doc={getElementById:id=>controls[id]??=mock(),documentElement:{},querySele
 doc.getElementById('data').textContent=data;
 new Function('document','Option','assert',code+`
 assert.equal(view.r.rows.length,111);
+$('compare').onclick();assert(comparing&&view.pair);
+$('next').onclick();assert.notEqual(name,example);$('prev').onclick();assert.equal(name,example);
+assert.equal(plots[2].fig.lastChild.innerHTML,plots[3].fig.lastChild.innerHTML);
+$('frame').onchange({target:{value:names.find(n=>frames[n].auto.score===null)}});
+assert.equal(view.pair,null);assert(plots[3].fig.hidden);
+$('example').onclick();$('local').onclick();assert(!comparing&&local);
+$('compare').onclick();assert(!local&&comparing&&name===example);
+$('time').onclick();assert(!comparing&&!local);
+
 $('phase').onchange({target:{value:'before'}});
 assert.equal(view.sample.reduce((a,b)=>a+b),106*300);
 $('method').onchange({target:{value:'fixed'}});
